@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spend Tracker — Dashboard</title>
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="stylesheet" href="/static/styles.css">
+  <meta name="theme-color" content="#2b6cb0">
+</head>
+<body>
+  <div class="container">
+    <h1 class="app-title">Spend Tracker</h1>
+   <header class="top">
+    <!-- Year & Month Filter Section -->
+<div class="row" style="margin-top:15px;">
+    <select id="year-select"></select>
+    <select id="month-select"></select>
+    <button id="apply-filter">Apply</button>
+</div>
+  <div class="budget-panel" id="budget-panel">
+    <div class="budget-values">
+      <div class="budget-item">
+        <div class="label">Budget</div>
+        <div id="budget-value">₹0</div>
+      </div>
+      <div class="budget-item">
+        <div class="label">Spent</div>
+        <div id="spent-value">₹0</div>
+      </div>
+      <div class="budget-item">
+        <div class="label">Remaining</div>
+        <div id="remaining-value">₹0</div>
+      </div>
+    </div>
+
+    <div class="budget-controls">
+      <input id="budget-amount-top" type="number" step="0.01" placeholder="Monthly Budget (₹)">
+      <button id="set-budget-top">Set Budget</button>
+    </div>
+  </div>
+</header>
+    <section class="form-wrap">
+      <form id="expense-form">
+        <div class="row">
+          <input id="amount" type="number" step="0.01" placeholder="Amount (₹)" required>
+          <input id="date" type="date" required>
+        </div>
+        <div class="row">
+          <select id="category">
+            <option>Hotel</option>
+            <option>Car Disel</option>
+            <option>Groceries</option>
+            <option>Dress</option>
+            <option>EB Bill</option>
+            <option>Bike Petrol</option>
+            <option>Car loan</option>
+            <option>House rent</option>
+            <option>Baby items</option>
+            <option>vegetables</option>
+            <option>Medical</option>
+            <option>Milk</option>
+            <option>Bike and car service</option>
+            <option>Internet Bill</option>
+            <option>others</option>
+          </select>
+          <input id="note" placeholder="Note (optional)">
+        </div>
+        <button type="submit">Add Expense</button>
+      </form>
+      <div id="status">Status: <span id="net-status">checking...</span></div>
+    </section>
+
+    <section class="summary-chart">
+      <h2>Monthly Summary</h2>
+      <canvas id="summaryChart" width="400" height="200"></canvas>
+      <div id="summary-info"></div>
+      <div class="budget-row">
+        <input id="budget-amount" type="number" step="0.01" placeholder="Set monthly budget (₹)">
+        <button id="set-budget">Set Budget</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Recent Expenses</h2>
+      <ul id="expenses-list"></ul>
+      <div class="export-row">
+        <button id="export-csv">Export CSV (this month)</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Chart.js CDN (ok for dev) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/static/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/static/service-worker.js')
+        .then(()=> console.log('SW registered'))
+        .catch(err => console.log('SW failed', err));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{
+  "password_hash": "pbkdf2:sha256:260000$ulSmmFE4a6OnrbIG$3d00ee005ccb313cd0ab1452e67c8c55bdfa39a1d902e48611cda23074d1322c",
+  "notes": "Change password_hash to a new hash for production."
+}

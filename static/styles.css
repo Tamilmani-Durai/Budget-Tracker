@@ -1,0 +1,91 @@
+body{font-family: Arial, sans-serif;background:#f6f8fb;color:#222;margin:0;padding:20px}
+.container{max-width:900px;margin:0 auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,0.06)}
+.top{display:flex;justify-content:space-between;align-items:center}
+/* Budget banner */
+.budget-panel {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:#f7fbf7;
+  padding:10px 14px;
+  border-radius:8px;
+  border:1px solid #e6f0e6;
+  margin-top:12px;
+  width:100%;
+}
+
+.budget-values {
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+
+.budget-item .label {
+  font-size:0.85rem;
+  color:#666;
+}
+
+.budget-item {
+  text-align:center;
+  min-width:120px;
+}
+
+.budget-item div {
+  font-weight:700;
+  font-size:1.05rem;
+}
+
+.budget-controls {
+  margin-left:auto;
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+#budget-amount-top {
+  width:160px;
+  padding:6px;
+  border-radius:6px;
+  border:1px solid #ddd;
+}
+
+#set-budget-top {
+  padding:7px 12px;
+  background:#2b6cb0;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.ok {
+  color: #108043;
+  font-weight:700;
+}
+
+.over {
+  color: #c53030;
+  font-weight:700;
+}
+
+@media (max-width:720px) {
+  .budget-panel {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .budget-controls {
+    width:100%;
+  }
+}
+
+.row{display:flex;gap:8px;margin-bottom:8px}
+input, select, button{padding:8px;border-radius:6px;border:1px solid #ddd;flex:1}
+button{background:#2b6cb0;color:#fff;border:none;cursor:pointer}
+button:active{transform:translateY(1px)}
+.status{margin-top:8px;font-size:0.9rem;color:#555}
+#expenses-list{list-style:none;padding-left:0}
+#expenses-list li{padding:8px;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+.auth{max-width:420px;margin:40px auto;padding:20px}
+.summary-chart{margin-top:12px}
+.budget-row{display:flex;gap:8px;margin-top:8px}
+.export-row{margin-top:8px}

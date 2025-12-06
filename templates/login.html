@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Spend Tracker — Unlock</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container auth">
+    <h1>Unlock Spend Tracker</h1>
+    <form id="login-form">
+      <input id="password" placeholder="Enter password" type="password" required>
+      <button type="submit">Unlock</button>
+    </form>
+    <div id="msg"></div>
+    <p style="margin-top:10px;font-size:0.9rem;color:#555">Password is stored on the server in <code>config.json</code>. Change it for better security.</p>
+  </div>
+
+  <script src="/static/auth.js"></script>
+</body>
+</html>
