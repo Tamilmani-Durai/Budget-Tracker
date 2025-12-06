@@ -307,7 +307,12 @@ def login_page():
     return render_template('login.html')
 
 # ------------- Run -------------
-if __name__ == '__main__':
+if __name__ == "__main__":
     with app.app_context():
         get_db()
-    app.run(host='0.0.0.0', port=5000, debug=True)
+
+    import os
+    port = int(os.environ.get("PORT", 5000))  # Render gives a PORT
+
+    app.run(host="0.0.0.0", port=port)
+
